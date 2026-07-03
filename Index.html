@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>علی بیدهندی | استراتژیست محتوا و تولید ویدئو</title>
+<meta name="description" content="علی بیدهندی — استراتژیست محتوا، کارگردان خلاق و متخصص رشد برند در شبکه‌های اجتماعی. تیم تخصصی تولید محتوای ویدئویی برای کسب‌وکارها.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100;300;400;500;600;700;800;900&display=swap');
+
+  :root{
+    --bg:#0b0b0d;
+    --bg-soft:#141416;
+    --card:#1a1a1d;
+    --card-line: rgba(255,255,255,0.08);
+    --paper:#f5f3ee;
+    --paper-dim:#a9a5a0;
+    --rec:#ff4d2e;
+    --rec-dim: rgba(255,77,46,0.18);
+    --grey:#8a8580;
+  }
+  [data-theme="light"]{
+    --bg:#f5f3ee;
+    --bg-soft:#ebe7df;
+    --card:#ffffff;
+    --card-line: rgba(11,11,13,0.1);
+    --paper:#0b0b0d;
+    --paper-dim:#55524d;
+    --grey:#6b6863;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--paper);
+    font-family:'Vazirmatn', sans-serif;
+    line-height:1.75;
+    overflow-x:hidden;
+    transition:background .4s ease, color .4s ease;
+  }
+  a{color:inherit; text-decoration:none;}
+  ::selection{background:var(--rec); color:#fff;}
+  img,video{max-width:100%; display:block;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 24px;}
+  .wrap-narrow{max-width:880px; margin:0 auto; padding:0 24px;}
+
+  /* ===== NOISE / GRAIN ===== */
+  .grain{
+    position:fixed; inset:0; pointer-events:none; z-index:60;
+    opacity:0.035; mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(10px);
+    background:color-mix(in srgb, var(--bg) 80%, transparent);
+    border-bottom:1px solid var(--card-line);
+  }
+  nav .inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .brand{
+    font-weight:800; font-size:1.05rem; letter-spacing:0.3px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .rec-dot{
+    width:8px; height:8px; border-radius:50%; background:var(--rec);
+    box-shadow:0 0 0 0 var(--rec-dim);
+    animation:recpulse 2s infinite;
+  }
+  @keyframes recpulse{
+    0%{box-shadow:0 0 0 0 rgba(255,77,46,0.5);}
+    70%{box-shadow:0 0 0 8px rgba(255,77,46,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,77,46,0);}
+  }
+  .navlinks{display:flex; gap:30px; font-size:0.92rem; font-weight:500; color:var(--paper-dim);}
+  .navlinks a{position:relative; transition:color .25s;}
+  .navlinks a:hover{color:var(--paper);}
+  .nav-right{display:flex; align-items:center; gap:16px;}
+  .theme-toggle{
+    width:38px; height:38px; border-radius:50%; border:1px solid var(--card-line);
+    display:flex; align-items:center; justify-content:center; cursor:pointer;
+    background:var(--card); font-size:0.95rem; transition:border-color .25s;
+  }
+  .theme-toggle:hover{border-color:var(--rec);}
+  @media (max-width:840px){ .navlinks{display:none;} }
+
+  /* ===== HERO ===== */
+  .hero{
+    position:relative; padding:120px 0 100px; overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:0; z-index:-1;
+    background:
+      radial-gradient(ellipse 60% 50% at 80% 0%, var(--rec-dim), transparent 60%),
+      radial-gradient(ellipse 50% 40% at 10% 100%, rgba(255,255,255,0.04), transparent 60%);
+  }
+  .timecode{
+    font-family:monospace; font-size:0.82rem; color:var(--rec); letter-spacing:1px;
+    display:flex; align-items:center; gap:10px; margin-bottom:28px;
+  }
+  .timecode::before{content:'●'; font-size:0.7rem;}
+  .hero h1{
+    font-size:clamp(2.6rem, 7vw, 5.2rem);
+    font-weight:800; line-height:1.12; letter-spacing:-1.5px;
+    max-width:880px; margin-bottom:30px;
+  }
+  .hero h1 .hl{color:var(--rec);}
+  .hero p.lead{
+    font-size:1.2rem; color:var(--paper-dim); max-width:560px; margin-bottom:42px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap;}
+  .btn{
+    padding:15px 30px; border-radius:3px; font-weight:600; font-size:0.95rem;
+    border:1.5px solid var(--paper); transition:all .25s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-fill{background:var(--paper); color:var(--bg);}
+  .btn-fill:hover{background:var(--rec); border-color:var(--rec); color:#fff;}
+  .btn-outline{border-color:var(--card-line); color:var(--paper);}
+  .btn-outline:hover{border-color:var(--paper);}
+  .btn-rec{background:var(--rec); border-color:var(--rec); color:#fff;}
+  .btn-rec:hover{background:#fff; color:var(--bg); border-color:#fff;}
+
+  .reveal{opacity:0; transform:translateY(20px); animation:rise .85s cubic-bezier(.22,1,.36,1) forwards;}
+  .d1{animation-delay:.05s;} .d2{animation-delay:.18s;} .d3{animation-delay:.32s;} .d4{animation-delay:.46s;}
+  @keyframes rise{to{opacity:1; transform:translateY(0);}}
+
+  /* ===== SECTIONS ===== */
+  .section{padding:100px 0;}
+  .section + .section{border-top:1px solid var(--card-line);}
+  .head{margin-bottom:56px;}
+  .head .timecode{margin-bottom:18px;}
+  .head h2{font-size:clamp(1.8rem,4vw,2.6rem); font-weight:800; letter-spacing:-0.5px; max-width:700px;}
+  .head p{color:var(--paper-dim); max-width:560px; margin-top:14px; font-size:1.05rem;}
+
+  /* ===== ABOUT ===== */
+  .about-grid{display:grid; grid-template-columns:0.9fr 1.4fr; gap:60px; align-items:start;}
+  .about-stats{display:flex; flex-direction:column; gap:28px;}
+  .stat{border-right:2px solid var(--rec); padding-right:18px;}
+  .stat .num{font-size:2.4rem; font-weight:800; line-height:1;}
+  .stat .label{color:var(--paper-dim); font-size:0.9rem; margin-top:4px;}
+  .about-text p{color:var(--paper-dim); margin-bottom:18px; font-size:1.05rem;}
+  .about-text strong{color:var(--paper); font-weight:700;}
+  .team-row{
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:28px;
+  }
+  .role-chip{
+    font-size:0.82rem; padding:7px 16px; border:1px solid var(--card-line);
+    border-radius:20px; color:var(--paper-dim);
+  }
+  @media (max-width:780px){ .about-grid{grid-template-columns:1fr; gap:40px;} }
+
+  /* ===== SERVICES — film-strip grid ===== */
+  .services-grid{
+    display:grid; grid-template-columns:repeat(3, 1fr); gap:1px;
+    background:var(--card-line); border:1px solid var(--card-line);
+  }
+  .service-card{
+    background:var(--bg); padding:34px 28px; position:relative;
+    transition:background .3s ease;
+  }
+  .service-card:hover{background:var(--card);}
+  .service-card .sicon{
+    font-size:0.78rem; font-family:monospace; color:var(--rec); margin-bottom:18px; display:block;
+  }
+  .service-card h3{font-size:1.15rem; font-weight:700; margin-bottom:10px;}
+  .service-card p{color:var(--paper-dim); font-size:0.92rem;}
+  @media (max-width:900px){ .services-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:600px){ .services-grid{grid-template-columns:1fr;} }
+
+  /* ===== FEATURED PORTFOLIO — video players ===== */
+  .featured-grid{display:flex; flex-direction:column; gap:64px;}
+  .featured-item{
+    display:grid; grid-template-columns:1.1fr 0.9fr; gap:44px; align-items:center;
+  }
+  .featured-item:nth-child(even){grid-template-columns:0.9fr 1.1fr;}
+  .featured-item:nth-child(even) .fmeta{order:2;}
+  .player-wrap{
+    position:relative; border-radius:6px; overflow:hidden;
+    background:#000; border:1px solid var(--card-line);
+    aspect-ratio:16/9;
+  }
+  .player-wrap video{width:100%; height:100%; object-fit:cover; display:block;}
+  .rec-badge{
+    position:absolute; top:14px; right:14px; z-index:5;
+    background:rgba(0,0,0,0.55); backdrop-filter:blur(4px);
+    color:#fff; font-family:monospace; font-size:0.75rem;
+    padding:5px 10px; border-radius:3px; display:flex; align-items:center; gap:6px;
+    pointer-events:none;
+  }
+  .rec-badge .dot{width:6px; height:6px; border-radius:50%; background:var(--rec); animation:recpulse 2s infinite;}
+  .fmeta .ftag{font-family:monospace; font-size:0.8rem; color:var(--rec); margin-bottom:12px; display:block;}
+  .fmeta h3{font-size:1.6rem; font-weight:800; margin-bottom:14px; letter-spacing:-0.3px;}
+  .fmeta p{color:var(--paper-dim); margin-bottom:0;}
+  @media (max-width:760px){
+    .featured-item, .featured-item:nth-child(even){grid-template-columns:1fr;}
+    .featured-item:nth-child(even) .fmeta{order:0;}
+  }
+
+  .archive-cta{
+    margin-top:60px; text-align:center; padding:50px 30px;
+    border:1px dashed var(--card-line); border-radius:8px;
+  }
+  .archive-cta p{color:var(--paper-dim); margin-bottom:22px; font-size:1.05rem;}
+
+  /* ===== PROCESS TIMELINE ===== */
+  .timeline-h{
+    display:flex; overflow-x:auto; gap:0; padding-bottom:20px;
+    scrollbar-width:thin;
+  }
+  .tl-step{
+    flex:0 0 220px; padding:0 22px; position:relative; border-right:1px solid var(--card-line);
+  }
+  .tl-step:first-child{border-right:none;}
+  .tl-step .tcode{font-family:monospace; color:var(--rec); font-size:0.8rem; display:block; margin-bottom:14px;}
+  .tl-step h4{font-size:1rem; font-weight:700; margin-bottom:8px;}
+  .tl-step p{font-size:0.85rem; color:var(--paper-dim);}
+  @media (max-width:780px){
+    .timeline-h{flex-direction:column; overflow-x:visible;}
+    .tl-step{flex:none; border-right:none; border-right:2px solid var(--rec); padding:0 0 0 0; padding-right:20px; margin-bottom:30px;}
+  }
+
+  /* ===== WHY US ===== */
+  .why-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:36px;}
+  .why-item{padding-top:20px; border-top:2px solid var(--card-line);}
+  .why-item h4{font-size:1.05rem; font-weight:700; margin-bottom:10px;}
+  .why-item p{color:var(--paper-dim); font-size:0.92rem;}
+  @media (max-width:780px){ .why-grid{grid-template-columns:1fr; gap:28px;} }
+
+  /* ===== CONTACT ===== */
+  .contact-box{
+    background:linear-gradient(160deg, var(--card), var(--bg-soft));
+    border:1px solid var(--card-line); border-radius:10px;
+    padding:70px 50px; text-align:center; position:relative; overflow:hidden;
+  }
+  .contact-box::before{
+    content:''; position:absolute; inset:0;
+    background:radial-gradient(circle at 50% 0%, var(--rec-dim), transparent 60%);
+    pointer-events:none;
+  }
+  .contact-box h2{font-size:clamp(2rem,5vw,3rem); font-weight:800; margin-bottom:18px; position:relative;}
+  .contact-box > p{color:var(--paper-dim); max-width:480px; margin:0 auto 36px; position:relative;}
+  .contact-methods{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:42px; position:relative;
+  }
+  .cmethod{
+    border:1px solid var(--card-line); border-radius:6px; padding:20px 14px;
+    transition:border-color .25s, transform .25s; text-align:center;
+  }
+  .cmethod:hover{border-color:var(--rec); transform:translateY(-3px);}
+  .cmethod .cicon{font-size:1.4rem; margin-bottom:8px; display:block;}
+  .cmethod .clabel{font-size:0.85rem; color:var(--paper-dim);}
+  @media (max-width:720px){ .contact-methods{grid-template-columns:repeat(2,1fr);} }
+
+  /* ===== FOOTER ===== */
+  footer{padding:50px 0 36px; border-top:1px solid var(--card-line);}
+  .foot-grid{display:flex; justify-content:space-between; flex-wrap:wrap; gap:30px; margin-bottom:36px;}
+  .foot-col h5{font-size:0.85rem; color:var(--paper-dim); margin-bottom:14px; font-weight:600;}
+  .foot-col a, .foot-col p{font-size:0.9rem; color:var(--paper-dim); margin-bottom:8px; display:block;}
+  .foot-col a:hover{color:var(--rec);}
+  .foot-bottom{
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    padding-top:24px; border-top:1px solid var(--card-line);
+    font-size:0.82rem; color:var(--paper-dim);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important;}
+  }
+  :focus-visible{outline:2px solid var(--rec); outline-offset:3px;}
+</style>
+</head>
+<body>
+
+<div class="grain"></div>
+
+<nav>
+  <div class="wrap inner">
+    <div class="brand"><span class="rec-dot"></span>علی بیدهندی</div>
+    <div class="navlinks">
+      <a href="#about">درباره من</a>
+      <a href="#services">خدمات</a>
+      <a href="#portfolio">نمونه‌کارها</a>
+      <a href="#process">روند همکاری</a>
+      <a href="#contact">تماس</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="تغییر حالت روشن و تاریک">◐</button>
+      <a class="btn btn-rec" style="padding:10px 20px; font-size:0.85rem;" href="#contact">شروع همکاری</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg"></div>
+  <div class="wrap">
+    <div class="timecode reveal d1">REC 00:00:01 — استودیوی تولید محتوا</div>
+    <h1 class="reveal d2">محتوایی که <span class="hl">دیده می‌شود</span>،<br>به یاد می‌ماند و به اشتراک گذاشته می‌شود.</h1>
+    <p class="lead reveal d3">من علی بیدهندی هستم؛ استراتژیست محتوا و کارگردان خلاق با بیش از ۵ سال تجربه. به همراه تیمی متشکل از فیلم‌بردار، تدوینگر و استراتژیست، برند شما را از صفر تا یک سیستم محتوایی واقعی می‌سازیم.</p>
+    <div class="cta-row reveal d4">
+      <a class="btn btn-fill" href="#portfolio">مشاهده نمونه‌کارها</a>
+      <a class="btn btn-outline" href="#contact">شروع گفتگو</a>
+    </div>
+  </div>
+</header>
+
+<section class="section" id="about">
+  <div class="wrap">
+    <div class="head">
+      <div class="timecode">REC 00:01:12 — درباره من</div>
+      <h2>پشت دوربین، یک استراتژی هست.</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-stats">
+        <div class="stat"><div class="num">+۵</div><div class="label">سال تجربه‌ی حرفه‌ای</div></div>
+        <div class="stat"><div class="num">۶</div><div class="label">متخصص در تیم تولید</div></div>
+        <div class="stat"><div class="num">صفر تا صد</div><div class="label">اجرای کامل پروژه</div></div>
+      </div>
+      <div class="about-text">
+        <p>بیش از ۵ سال است که به‌صورت حرفه‌ای در حوزه‌ی تولید محتوا، بازاریابی محتوایی، مدیریت شبکه‌های اجتماعی و تولید ویدئو فعالیت می‌کنم. در این مسیر با کسب‌وکارهای مختلف همکاری داشته‌ام و به آن‌ها کمک کرده‌ام تا از طریق محتوای هدفمند، برند خود را توسعه دهند، مخاطب جذب کنند و فروش بیشتری داشته باشند.</p>
+        <p>فعالیتم صرفاً به تولید محتوا محدود نمی‌شود. <strong>یک تیم تخصصی</strong> پشت هر پروژه قرار دارد که می‌تواند فرایند تولید محتوا را از ایده تا انتشار، به‌طور کامل اجرا کند.</p>
+        <div class="team-row">
+          <span class="role-chip">فیلم‌بردار</span>
+          <span class="role-chip">تدوینگر</span>
+          <span class="role-chip">استراتژیست محتوا</span>
+          <span class="role-chip">سناریونویس</span>
+          <span class="role-chip">ایده‌پرداز</span>
+          <span class="role-chip">طراح</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="timecode">REC 00:02:34 — خدمات</div>
+      <h2>یک سیستم محتوایی کامل، نه فقط یک ویدئو.</h2>
+      <p>از استراتژی تا انتشار؛ هر بخش از فرایند تولید محتوا را پوشش می‌دهیم.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card"><span class="sicon">01</span><h3>استراتژی محتوا</h3><p>تدوین مسیر محتوایی متناسب با اهداف کسب‌وکار شما.</p></div>
+      <div class="service-card"><span class="sicon">02</span><h3>ایده‌پردازی و کمپین</h3><p>طراحی ایده و ساختار کمپین‌های محتوایی اثرگذار.</p></div>
+      <div class="service-card"><span class="sicon">03</span><h3>سناریونویسی</h3><p>نوشتن ساختار و فیلم‌نامه برای محتوای ویدئویی.</p></div>
+      <div class="service-card"><span class="sicon">04</span><h3>فیلم‌برداری حرفه‌ای</h3><p>تولید تصویر با کیفیت سینمایی برای برند شما.</p></div>
+      <div class="service-card"><span class="sicon">05</span><h3>تدوین ویدئو</h3><p>روایت‌سازی نهایی از طریق تدوین حرفه‌ای.</p></div>
+      <div class="service-card"><span class="sicon">06</span><h3>تولید محتوای شبکه‌های اجتماعی</h3><p>اینستاگرام، یوتیوب، تیک‌تاک و سایر پلتفرم‌ها.</p></div>
+      <div class="service-card"><span class="sicon">07</span><h3>مدیریت پیج کسب‌وکار</h3><p>مدیریت و توسعه‌ی مستمر پیج‌های برند.</p></div>
+      <div class="service-card"><span class="sicon">08</span><h3>برندسازی شخصی</h3><p>مشاوره برندسازی شخصی و تجاری.</p></div>
+      <div class="service-card"><span class="sicon">09</span><h3>تولید محتوا با هوش مصنوعی</h3><p>استفاده از ابزارهای AI برای سرعت، کیفیت و خلاقیت بیشتر.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="portfolio">
+  <div class="wrap">
+    <div class="head">
+      <div class="timecode">REC 00:04:50 — نمونه‌کارهای منتخب</div>
+      <h2>چند نمونه از کاری که برای برندها ساخته‌ایم.</h2>
+    </div>
+
+    <div class="featured-grid">
+
+      <div class="featured-item">
+        <div class="player-wrap">
+          <div class="rec-badge"><span class="dot"></span>REC</div>
+          <video controls preload="metadata" playsinline>
+            <source src="https://s21.uupload.ir/files/bidtek/%D9%86%D9%85%D9%88%D9%86%D9%87%20%DA%A9%D8%A7%D8%B1%20-%20%D8%B9%D9%84%DB%8C%20%D8%A8%DB%8C%D8%AF%D9%87%D9%86%D8%AF%DB%8C/%D8%AF%DB%8C%D8%AC%DB%8C%DA%A9%D8%A7%D9%84%D8%A7%20-%20%D9%85%D8%AC%D8%B1%DB%8C%20.mp4" type="video/mp4">
+            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+          </video>
+        </div>
+        <div class="fmeta">
+          <span class="ftag">دیجی‌کالا — مجری</span>
+          <h3>محتوای اجرایی برای دیجی‌کالا</h3>
+          <p>تولید محتوای ویدئویی با حضور مجری برای یکی از بزرگ‌ترین برندهای تجارت الکترونیک ایران؛ از فیلم‌برداری تا تدوین نهایی.</p>
+        </div>
+      </div>
+
+      <div class="featured-item">
+        <div class="player-wrap">
+          <div class="rec-badge"><span class="dot"></span>REC</div>
+          <video controls preload="metadata" playsinline>
+            <source src="https://s25.uupload.ir/files/bidtek/sorsio.com/%D9%86%D9%85%D9%88%D9%86%D9%87%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%DB%8C%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%DB%8C/%D8%B2%D9%86%D8%AF%DA%AF%DB%8C%20%D9%84%D9%88%DA%A9%D8%B3%20-%20%D8%A2%D8%B3%D9%85%D8%A7%D9%86.mp4" type="video/mp4">
+            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+          </video>
+        </div>
+        <div class="fmeta">
+          <span class="ftag">زندگی لوکس — آسمان</span>
+          <h3>محتوای سبک زندگی لوکس</h3>
+          <p>روایت بصری از سبک زندگی پرستیژ، با تمرکز بر فضاسازی سینمایی و ریتم تدوین برای جذب مخاطب هدف.</p>
+        </div>
+      </div>
+
+      <div class="featured-item">
+        <div class="player-wrap">
+          <div class="rec-badge"><span class="dot"></span>REC</div>
+          <video controls preload="metadata" playsinline>
+            <source src="https://s21.uupload.ir/files/bidtek/sorsio.com/%D9%86%D9%85%D9%88%D9%86%D9%87%20%D9%85%D8%AD%D8%AA%D9%88%D8%A7%DB%8C%20%D9%88%DB%8C%D8%AF%DB%8C%D9%88%DB%8C%DB%8C/02%D8%AA%D8%A7%DA%A9%DB%8C%D9%86%DA%AF%20%D9%87%D8%AF-%D9%86%D9%85%D9%88%D9%86%D9%87%20%DA%A9%D8%A7%D8%B1%20%D8%A2%D9%85%D9%88%D8%B2%D8%B4%DB%8C%20%D8%B2%D8%A8%D8%A7%D9%86%20.mp4" type="video/mp4">
+            مرورگر شما از پخش ویدئو پشتیبانی نمی‌کند.
+          </video>
+        </div>
+        <div class="fmeta">
+          <span class="ftag">تاکینگ هد — آموزش زبان</span>
+          <h3>محتوای آموزشی به سبک تاکینگ هد</h3>
+          <p>تولید محتوای آموزشی با فرمت تاکینگ هد برای یک برند آموزش زبان؛ ساختاری ساده، گفتاری روان و تدوین تمیز.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="archive-cta">
+      <p>این فقط بخشی از کارهای ماست. آرشیو کامل نمونه‌کارها — شامل پروژه‌های بیشتر در سبک‌های مختلف — را در یک صفحه جداگانه ببینید.</p>
+      <a class="btn btn-rec" href="https://my.uupload.ir/f/bidtek/sorsio.com" target="_blank" rel="noopener noreferrer">مشاهده‌ی همه‌ی نمونه‌کارها ↗</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="wrap">
+    <div class="head">
+      <div class="timecode">REC 00:07:20 — روند همکاری</div>
+      <h2>از اولین تماس تا انتشار محتوا.</h2>
+    </div>
+    <div class="timeline-h">
+      <div class="tl-step"><span class="tcode">00:01</span><h4>تماس اولیه</h4><p>شروع گفتگو و آشنایی با نیاز شما.</p></div>
+      <div class="tl-step"><span class="tcode">00:02</span><h4>مشاوره رایگان</h4><p>بررسی اولیه‌ی اهداف و فرصت‌های محتوایی.</p></div>
+      <div class="tl-step"><span class="tcode">00:03</span><h4>ارزیابی نیاز کسب‌وکار</h4><p>شناخت دقیق برند، مخاطب و بازار.</p></div>
+      <div class="tl-step"><span class="tcode">00:04</span><h4>بازدید حضوری</h4><p>بررسی فضای کسب‌وکار در صورت نیاز.</p></div>
+      <div class="tl-step"><span class="tcode">00:05</span><h4>تدوین استراتژی محتوا</h4><p>طراحی مسیر محتوایی متناسب با اهداف.</p></div>
+      <div class="tl-step"><span class="tcode">00:06</span><h4>تقویم و سناریو</h4><p>برنامه‌ریزی تقویم محتوا و نگارش سناریو.</p></div>
+      <div class="tl-step"><span class="tcode">00:07</span><h4>تولید و فیلم‌برداری</h4><p>اجرای فیلم‌برداری با کیفیت حرفه‌ای.</p></div>
+      <div class="tl-step"><span class="tcode">00:08</span><h4>تدوین و بهینه‌سازی</h4><p>روایت‌سازی نهایی و آماده‌سازی برای انتشار.</p></div>
+      <div class="tl-step"><span class="tcode">00:09</span><h4>تحویل و انتشار</h4><p>تحویل نهایی و انتشار در پلتفرم‌های مدنظر.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <div class="head">
+      <div class="timecode">REC 00:08:45 — چرا با ما</div>
+      <h2>چیزی که همکاری با ما را متفاوت می‌کند.</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item"><h4>تیم تخصصی اختصاصی</h4><p>هر پروژه توسط یک تیم کامل، نه یک نفر، اجرا می‌شود.</p></div>
+      <div class="why-item"><h4>رویکرد استراتژی‌محور</h4><p>هر ویدئو بخشی از یک برنامه‌ی بزرگ‌تر است، نه یک محتوای تکی.</p></div>
+      <div class="why-item"><h4>تمرکز بر نتیجه کسب‌وکار</h4><p>هدف ما رشد واقعی برند شماست، نه فقط لایک بیشتر.</p></div>
+      <div class="why-item"><h4>فیلم‌برداری و تدوین حرفه‌ای</h4><p>کیفیت تصویر و روایت در سطح استاندارد سینمایی.</p></div>
+      <div class="why-item"><h4>گردش‌کار مبتنی بر هوش مصنوعی</h4><p>ابزارهای مدرن AI برای سرعت و خلاقیت بیشتر.</p></div>
+      <div class="why-item"><h4>ذهنیت همکاری بلندمدت</h4><p>ما به دنبال یک پروژه نیستیم؛ به دنبال یک مسیر مشترکیم.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <h2>بیایید برند شما را بسازیم.</h2>
+      <p>برای شروع همکاری، مشاوره رایگان یا فقط یک گفتگوی آشنایی، از هر کدام از راه‌های زیر در دسترسم.</p>
+      <a class="btn btn-rec" href="https://t.me/Ali_bidhendi" target="_blank" rel="noopener noreferrer">شروع گفتگو در تلگرام</a>
+      <div class="contact-methods">
+        <a class="cmethod" href="https://t.me/Ali_bidhendi" target="_blank" rel="noopener noreferrer"><span class="cicon">✈️</span><span class="clabel">تلگرام</span></a>
+        <a class="cmethod" href="https://wa.me/989034704342" target="_blank" rel="noopener noreferrer"><span class="cicon">💬</span><span class="clabel">واتساپ</span></a>
+        <a class="cmethod" href="https://www.instagram.com/alibidhendi" target="_blank" rel="noopener noreferrer"><span class="cicon">📷</span><span class="clabel">اینستاگرام</span></a>
+        <a class="cmethod" href="mailto:Bidhendi71@gmail.com"><span class="cicon">✉️</span><span class="clabel">ایمیل</span></a>
+      </div>
+      <p style="margin-top:24px; color:var(--paper-dim); font-size:0.92rem; position:relative;">یا مستقیم تماس بگیرید: <a href="tel:+989034704342" style="color:var(--paper); font-weight:600;">۰۹۰۳ ۴۷۰ ۴۳۴۲</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <h5>علی بیدهندی</h5>
+        <p style="max-width:240px;">استراتژیست محتوا و تولید ویدئو برای رشد برند در شبکه‌های اجتماعی.</p>
+      </div>
+      <div class="foot-col">
+        <h5>دسترسی سریع</h5>
+        <a href="#about">درباره من</a>
+        <a href="#services">خدمات</a>
+        <a href="#portfolio">نمونه‌کارها</a>
+        <a href="#process">روند همکاری</a>
+      </div>
+      <div class="foot-col">
+        <h5>شبکه‌های اجتماعی</h5>
+        <a href="https://www.linkedin.com/in/ali-bidhendi" target="_blank" rel="noopener noreferrer">لینکدین</a>
+        <a href="https://www.instagram.com/alibidhendi" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
+      </div>
+      <div class="foot-col">
+        <h5>تماس</h5>
+        <a href="mailto:Bidhendi71@gmail.com">Bidhendi71@gmail.com</a>
+        <a href="tel:+989034704342">۰۹۰۳۴۷۰۴۳۴۲</a>
+        <a href="https://t.me/Ali_bidhendi" target="_blank" rel="noopener noreferrer">تلگرام</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© ۱۴۰۵ علی بیدهندی. تمامی حقوق محفوظ است.</span>
+      <span>طراحی و توسعه با دقت</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Theme toggle (dark default, light optional) — stored in-memory only
+  const toggle = document.getElementById('themeToggle');
+  let isLight = false;
+  toggle.addEventListener('click', () => {
+    isLight = !isLight;
+    document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+    toggle.textContent = isLight ? '◑' : '◐';
+  });
+
+  // Pause other videos when one plays (avoid overlapping audio)
+  const videos = document.querySelectorAll('video');
+  videos.forEach(v => {
+    v.addEventListener('play', () => {
+      videos.forEach(other => { if (other !== v) other.pause(); });
+    });
+  });
+</script>
+
+</body>
+</html>
